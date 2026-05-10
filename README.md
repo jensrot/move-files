@@ -21,6 +21,7 @@ export PATH="$HOME/.local/bin:$PATH"
 **Windows** (PowerShell)
 
 ```powershell
+Invoke-WebRequest -Uri https://raw.githubusercontent.com/jensrot/move-files/main/install.ps1 -OutFile install.ps1
 powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
@@ -29,15 +30,17 @@ Requires Python 3.10+. Both installers create an isolated virtual environment â€
 ## Usage
 
 ```bash
-move-files                  # interactive menu
-move-files --dry-run        # preview what would be moved
-move-files watch            # auto-move files as they arrive
-move-files return           # move files back to the input folder
+move-files                   # interactive menu
+move-files --dry-run         # preview what would be moved
+move-files sync              # move all files in the input folder once
+move-files watch             # auto-move files as they arrive
+move-files watch -i <dir>    # watch a specific folder
+move-files return            # move files back to the input folder
 ```
 
 ## Routing rules
 
-Edit `INPUT_FOLDER` `OUTPUT_FOLDERS` and `FALLBACK` at the top of `move-files.py` to change where file types go:
+Edit `INPUT_FOLDER`, `OUTPUT_FOLDERS`, and `FALLBACK_FOLDER` at the top of `move-files.py` to change where file types go:
 
 ```python
 INPUT_FOLDER = "~/Downloads/phone"
