@@ -1,22 +1,30 @@
 # move-files
 
-A small macOS CLI that can watch a folder and automatically moves incoming files to destination folders based on their extension.
+A CLI that watches a folder and automatically moves incoming files to destination folders based on their extension. Works on macOS, Linux, and Windows.
 
 Useful with **[Syncthing](https://github.com/syncthing/syncthing)** or **[LocalSend](https://github.com/localsend/localsend)** to auto-move files received from your phone.
 
 ## Install
 
+**macOS / Linux**
+
 ```bash
 curl -fsSL https://raw.githubusercontent.com/jensrot/move-files/main/install.sh | bash
 ```
 
-Requires Python 3.10+ and installs into `~/.local/share/move-files/` with its own virtual environment. No `sudo` needed.
-
-If `move-files` is not found after install, add this to your `~/.zshrc`:
+If `move-files` is not found after install, add this to your `~/.zshrc` or `~/.bashrc`:
 
 ```bash
 export PATH="$HOME/.local/bin:$PATH"
 ```
+
+**Windows** (PowerShell)
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+Requires Python 3.10+. Both installers create an isolated virtual environment — no `sudo` or admin rights needed.
 
 ## Usage
 
@@ -53,18 +61,37 @@ FALLBACK_FOLDER = "~/Downloads/moved"
 
 ### [Syncthing](https://github.com/syncthing/syncthing) (recommended — fully automatic)
 
-1. `brew install syncthing && brew services start syncthing`
-2. Open `http://127.0.0.1:8384` and install Syncthing on Android (Play Store)
-3. Link devices and share a folder from Android to `~/Downloads/phone` on macOS
-4. Run `move-files watch -i ~/Downloads/phone`
+Install Syncthing on your computer:
 
-Files sync automatically over WiFi — no manual steps after setup. Also works on a Raspberry Pi (`sudo apt install syncthing`).
+| Platform | Command |
+|---|---|
+| macOS | `brew install syncthing && brew services start syncthing` |
+| Linux | `sudo apt install syncthing && syncthing &` |
+| Windows | Download from [syncthing.net](https://syncthing.net/downloads/) and run |
+
+Then:
+
+1. Open `http://127.0.0.1:8384` and install Syncthing on Android (Play Store)
+2. Link devices and share a folder from Android to `~/Downloads/phone`
+3. Run `move-files watch -i ~/Downloads/phone`
+
+Files sync automatically over WiFi — no manual steps after setup.
 
 ### [LocalSend](https://github.com/localsend/localsend) (manual send each time)
 
-1. `brew install --cask localsend` + install on Android (Play Store)
+Install LocalSend on your computer:
+
+| Platform | Command |
+|---|---|
+| macOS | `brew install --cask localsend` |
+| Linux | Download the `.AppImage` from [localsend.org](https://localsend.org) |
+| Windows | `winget install localsend.localsend` |
+
+Then:
+
+1. Install LocalSend on Android (Play Store)
 2. Both devices on the same WiFi, both apps open
-3. Share any file → LocalSend → pick your Mac
+3. Share any file → LocalSend → pick your computer
 4. Run `move-files` to move what arrived
 
 ## Development
@@ -76,6 +103,6 @@ pytest tests/ -v
 
 ## Requirements
 
-- macOS
+- macOS, Linux, or Windows
 - Python 3.10+
 - `click` (installed automatically)

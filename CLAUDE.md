@@ -75,15 +75,15 @@ Both `sync` and `watch` share the same flags (except `--dry-run`):
 
 ### Option A — Syncthing (recommended, fully automatic)
 
-```bash
-brew install syncthing
-brew services start syncthing
-# Open http://127.0.0.1:8384 to configure
-```
+| Platform | Command |
+|---|---|
+| macOS | `brew install syncthing && brew services start syncthing` |
+| Linux | `sudo apt install syncthing && syncthing &` |
+| Windows | Download from [syncthing.net](https://syncthing.net/downloads/) and run |
 
-1. Install Syncthing on Android (Play Store)
-2. Link devices: macOS → **Actions → Show ID** → paste into Android Syncthing
-3. Share a folder from Android → accept on macOS, set local path to `~/Downloads/phone`
+1. Open `http://127.0.0.1:8384` and install Syncthing on Android (Play Store)
+2. Link devices: **Actions → Show ID** → paste into Android Syncthing
+3. Share a folder from Android → accept on your computer, set local path to `~/Downloads/phone`
 4. Run `move-files watch -i ~/Downloads/phone`
 
 Files sync automatically whenever both devices are on the same WiFi.
@@ -91,11 +91,13 @@ Can also run on a Raspberry Pi as an always-on sync hub (`sudo apt install synct
 
 ### Option B — LocalSend (manual send each time)
 
-```bash
-brew install --cask localsend
-```
+| Platform | Command |
+|---|---|
+| macOS | `brew install --cask localsend` |
+| Linux | Download the `.AppImage` from [localsend.org](https://localsend.org) |
+| Windows | `winget install localsend.localsend` |
 
-Install LocalSend on Android (Play Store). Both devices must be on the same WiFi and have LocalSend open. Share any file → pick your Mac → run `move-files sync`.
+Install LocalSend on Android (Play Store). Both devices must be on the same WiFi and have LocalSend open. Share any file → pick your computer → run `move-files sync`.
 
 ## Project structure
 
@@ -104,7 +106,8 @@ move-files/
 ├── move-files.py          # CLI source
 ├── requirements.txt       # click>=8.0
 ├── requirements-dev.txt   # pytest
-├── install.sh             # one-time installer
+├── install.sh             # macOS/Linux installer
+├── install.ps1            # Windows installer
 ├── LICENSE                # MIT
 ├── tests/
 │   └── test_dest.py       # extension routing tests
